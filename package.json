@@ -1,0 +1,26 @@
+{
+ "name": "tomato-live",
+ "version": "1.0.0",
+ "type": "module",
+ "engines": {
+  "node": ">=22.9"
+ },
+ "scripts": {
+  "start": "node --env-file-if-exists=.env src/server.js",
+  "dev": "node --watch --env-file-if-exists=.env src/server.js",
+  "worker": "node --env-file-if-exists=.env src/worker.js",
+  "simulate": "node --env-file-if-exists=.env scripts/simulate.js",
+  "test": "node --test \"tests/unit/*.test.js\"",
+  "test:int": "node --env-file-if-exists=.env --test --test-concurrency=1 \"tests/integration/*.test.js\""
+ },
+ "dependencies": {
+  "@fastify/jwt": "^10.2.9",
+  "@fastify/rate-limit": "^10.3.0",
+  "@fastify/swagger": "^9.10.0",
+  "@fastify/swagger-ui": "^5.2.6",
+  "bullmq": "^5.81.6",
+  "fastify": "^5.12.10",
+  "ioredis": "^5.11.1",
+  "pg": "^8.23.1"
+ }
+}
