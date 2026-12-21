@@ -53,13 +53,13 @@ export async function buildApp() {
  await redis.ping();
  return { ok: true };
  });
-// await app.register(import('./modules/auth/routes.js'));
-// await app.register(import('./modules/eval/routes.js'));
-// await app.register(import('./modules/orders/routes.js'));
-// await app.register(import('./modules/payments/routes.js'));
-// await app.register(import('./modules/riders/routes.js'));
-// await app.register(import('./modules/dispatch/routes.js'));
-// await app.register(import('./modules/tracking/routes.js'));
-// await app.register(import('./modules/support/routes.js'));
+ await app.register(import('./modules/auth/routes.js'));
+ //await app.register(import('./modules/eval/routes.js'));
+ //await app.register(import('./modules/orders/routes.js'));
+ //await app.register(import('./modules/payments/routes.js'));
+ //await app.register(import('./modules/riders/routes.js'));
+ //await app.register(import('./modules/dispatch/routes.js'));
+ //await app.register(import('./modules/tracking/routes.js'));
+ //await app.register(import('./modules/support/routes.js'));
  return app;
 }
