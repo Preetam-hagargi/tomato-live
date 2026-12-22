@@ -1,0 +1,43 @@
+import { Worker } from 'bullmq';
+import { createRedis } from '../../lib/redis.js';
+import { query } from '../../lib/db.js';
+import { QUEUE_NAME, enqueueDispatch } from '../../lib/queue.js';
+import { removeStale } from '../riders/geo.js';
+import { dispatchOrder, expireOverdueOffers } from './service.js';
+export function startWorker() {
+ const worker = new Worker(QUEUE_NAME, async (job) => {
+ if (job.name === 'timeout') await expireOverdueOffers();
+ else await dispatchOrder(job.data.orderId);
+ }, {
+ connection: createRedis({ maxRetriesPerRequest: null }),
+ concurrency: 10,
+ });
+ worker.on('failed', (job, error) =>
+ console.error('job failed', job?.name, error.message));
+ // Safety net: repairs anything a crash or Redis restart may have lost.
+ let busy = false;
+ const sweeper = setInterval(async () => {
+ if (busy) return;
+ busy = true;
+ try {
+ await removeStale();
+ await expireOverdueOffers();
+ const { rows } = await query(
+ `SELECT o.id FROM orders o WHERE o.status = 'READY'
+ AND o.rider_id IS NULL AND NOT EXISTS (SELECT 1 FROM offers f
+ WHERE f.order_id = o.id AND f.status = 'PENDING')
+ ORDER BY o.ready_at LIMIT 300`);
+ for (const { id } of rows) {
+ await enqueueDispatch(id, { jobId: `sweep-${id}`, attempts: 1 });
+ }
+ } catch (error) {
+ console.error('sweeper', error.message);
+ } finally {
+ busy = false;
+ }
+ }, 3000);
+ return async () => {
+ clearInterval(sweeper);
+ await worker.close();
+ };
+}
