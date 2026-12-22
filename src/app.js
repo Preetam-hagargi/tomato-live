@@ -59,7 +59,7 @@ export async function buildApp() {
  await app.register(import('./modules/payments/routes.js'));
  await app.register(import('./modules/riders/routes.js'));
  await app.register(import('./modules/dispatch/routes.js'));
- //await app.register(import('./modules/tracking/routes.js'));
+ await app.register(import('./modules/tracking/routes.js'));
  //await app.register(import('./modules/support/routes.js'));
  return app;
 }
