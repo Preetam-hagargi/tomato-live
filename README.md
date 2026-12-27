@@ -1,8 +1,18 @@
 # Tomato Live
 
+[Open the live demo](https://tomato-live-alpha.vercel.app/) · [Backend API](https://tomato-live-api-x575.onrender.com) · [Health check](https://tomato-live-api-x575.onrender.com/health)
+
 Tomato Live is a food delivery and dispatch demonstration. Follow one order through checkout, kitchen preparation, rider assignment and delivery, or use the admin lab to exercise the same APIs under concurrency. Payments and GPS movement in the demo are simulated. Orders, offers, transitions and tracking events come from the backend.
 
-## Architecture
+## Production verification
+
+The combined API, PostgreSQL and Redis health check passed. In one automatic demo run, the browser recorded **23 API calls over 7 seconds**. The order was created, paid, assigned and delivered. The rider regained the occupied capacity slot, with **0 unfinished orders and 0 pending offers** remaining. This timing describes a single run.
+
+## Deployed architecture
+
+Vercel Hobby serves the React app. A Render Free web service runs Fastify and the embedded BullMQ worker together. Neon Free PostgreSQL stores orders and events. Render Free Key Value provides Redis-compatible queues, location indexes and Pub/Sub.
+
+**Free-tier limits.** After inactivity, the API and worker can sleep together, so the first request may take longer. A Key Value restart clears in-memory queues and rider locations. PostgreSQL retains committed orders. Hosting and database usage are subject to free-tier quotas.
 
 ```mermaid
 flowchart LR
@@ -92,7 +102,11 @@ $env:DISPOSABLE_DEMO_TESTS='true'
 npm run test:int
 ```
 
-The full suite creates and expires test sessions. Some tests skip without the explicit opt-in. Never target a shared installation. Run `npm run simulate -- 200 100` only on an isolated local evaluation setup to simulate 200 orders and 100 riders. The historical local simulation reported 200/200 deliveries in 93 seconds, zero reported double assignments and a maximum load of two. These are historical observations, not current test results or guarantees.
+The full suite creates and expires test sessions. Some tests skip without the explicit opt-in. Never target a shared installation. Run `npm run simulate -- 200 100` only on an isolated local evaluation setup to simulate 200 orders and 100 riders.
+
+### Historical local results
+
+The local simulator completed 200/200 deliveries in 93 seconds with zero reported double assignments and a maximum rider load of two. A separate local regression run passed 43 backend tests and 65 browser checks.
 
 ## Deployment checklist
 

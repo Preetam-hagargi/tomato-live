@@ -1,5 +1,21 @@
 # Tomato Live demo
 
+[Open the live demo](https://tomato-live-alpha.vercel.app/) · [Backend API](https://tomato-live-api-x575.onrender.com) · [Health check](https://tomato-live-api-x575.onrender.com/health)
+
+## Production verification
+
+The combined API, PostgreSQL and Redis health check passed. In one automatic demo run, the browser recorded **23 API calls over 7 seconds**. The order was created, paid, assigned and delivered. The rider regained the occupied capacity slot, with **0 unfinished orders and 0 pending offers** remaining. This timing describes a single run.
+
+## Deployed architecture
+
+Vercel Hobby serves the React app. A Render Free web service runs Fastify and the embedded BullMQ worker together. Neon Free PostgreSQL stores orders and events. Render Free Key Value provides Redis-compatible queues, location indexes and Pub/Sub.
+
+**Free-tier limits.** After inactivity, the API and worker can sleep together, so the first request may take longer. A Key Value restart clears in-memory queues and rider locations. PostgreSQL retains committed orders. Hosting and database usage are subject to free-tier quotas.
+
+See [historical local results](../README.md#historical-local-results) for the separate simulator and regression runs.
+
+## Local development
+
 Use Node.js 24. From the repository root, start the local PostgreSQL and Redis services with
 `docker compose up -d`. For a fresh checkout, copy the root `.env.example` to `.env` only if
 the latter is missing. Configure the database, Redis and backend-only secrets there.
