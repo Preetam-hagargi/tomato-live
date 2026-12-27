@@ -1,3 +1,5 @@
+import { budget } from '../../lib/budget.js';
+import { config } from '../../config.js';
 import { requireRole } from '../../lib/auth.js';
 import { assertCanView, findOrder } from '../orders/service.js';
 import { classifyDelay, templateAnswer } from './classify.js';
@@ -5,7 +7,7 @@ import { buildTools, gatherFacts } from './facts.js';
 import { askLlm } from './llm.js';
 export default async function supportRoutes(app) {
  app.post('/api/support/ask', {
- onRequest: requireRole('customer', 'admin'),
+ onRequest: requireRole('customer', 'admin', 'demo_admin'),
  config: { rateLimit: { max: 20, timeWindow: '1 minute' } },
  schema: {
  tags: ['support'],
@@ -22,6 +24,7 @@ export default async function supportRoutes(app) {
  const { order_id, question } = req.body;
  // Permission check happens before any tool can read anything.
  assertCanView(await findOrder(order_id), req.user);
+ await budget(req.user.demo_session_id, 'support', config.supportLimit);
  const tools = buildTools(order_id);
  const facts = await gatherFacts(tools);
  const reasons = classifyDelay(facts);

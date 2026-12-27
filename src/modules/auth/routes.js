@@ -1,3 +1,4 @@
+import { config } from '../../config.js';
 import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { tx, query } from '../../lib/db.js';
@@ -17,7 +18,7 @@ async function checkPassword(password, stored) {
 export default async function authRoutes(app) {
  const email = { type: 'string', format: 'email', maxLength: 200 };
  const password = { type: 'string', minLength: 8, maxLength: 100 };
- app.post('/api/auth/register', {
+ if (!config.publicDemo) app.post('/api/auth/register', {
  schema: {
  tags: ['auth'], security: [],
  body: {
@@ -67,7 +68,7 @@ export default async function authRoutes(app) {
  },
  }, async (req) => {
  const { rows } = await query(
- 'SELECT id, role, password_hash FROM users WHERE email = lower($1)',
+ 'SELECT id, role, password_hash FROM users WHERE email = lower($1) AND demo_session_id IS NULL',
  [req.body.email]);
  const user = rows[0];
  if (!user || !(await checkPassword(req.body.password, user.password_hash))) {

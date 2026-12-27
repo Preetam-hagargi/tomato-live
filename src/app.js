@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import Fastify from 'fastify';
 import jwt from '@fastify/jwt';
 import swagger from '@fastify/swagger';
@@ -15,7 +16,8 @@ export async function buildApp() {
  req: (r) => ({ method: r.method, url: r.url.split('?')[0] }),
  },
  },
- trustProxy: true,
+ trustProxy: config.trustedProxies,
+ bodyLimit: 1024 * 1024,
  forceCloseConnections: true,
  ajv: { customOptions: { removeAdditional: false, coerceTypes: false } },
  });
@@ -31,11 +33,26 @@ export async function buildApp() {
  await app.register(rateLimit, {
  max: config.rateLimitMax,
  timeWindow: '1 minute',
- keyGenerator: (req) => req.headers.authorization ?? req.ip,
+ keyGenerator: (req) => config.publicDemo || !req.headers.authorization ? req.ip :
+  createHash('sha256').update(req.headers.authorization).digest('hex'),
  errorResponseBuilder: () => ({
  statusCode: 429, code: 'RATE_LIMITED', message: 'Too many requests',
  }),
  });
+ if (config.corsOrigins.length) {
+  app.addHook('onRequest', async (req, reply) => {
+   reply.header('Vary', 'Origin');
+   const origin = req.headers.origin;
+   if (!config.corsOrigins.includes(origin)) return;
+   reply.header('Access-Control-Allow-Origin', origin);
+   if (req.method === 'OPTIONS') {
+    reply.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    reply.header('Access-Control-Allow-Headers', 'Authorization, Content-Type, Idempotency-Key');
+    return reply.code(204).send();
+   }
+  });
+  app.options('/*', async (_, reply) => reply.code(403).send());
+ }
  await app.register(swagger, {
  openapi: {
  info: { title: 'Tomato Live API', version: '1.0.0' },
@@ -54,7 +71,10 @@ export async function buildApp() {
  return { ok: true };
  });
  await app.register(import('./modules/auth/routes.js'));
+ await app.register(import('./modules/demo/routes.js'));
  await app.register(import('./modules/eval/routes.js'));
+ await app.register(import('./modules/restaurants/routes.js'));
+ await app.register(import('./modules/demo/dashboard.js'));
  await app.register(import('./modules/orders/routes.js'));
  await app.register(import('./modules/payments/routes.js'));
  await app.register(import('./modules/riders/routes.js'));

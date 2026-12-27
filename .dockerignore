@@ -1,3 +1,7 @@
-node_modules
-.env
-.git
+**
+!package.json
+!package-lock.json
+!src/
+!src/**
+**/.env*
+**/*.log

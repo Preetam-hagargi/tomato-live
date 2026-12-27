@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210">
+<defs>
+<linearGradient id="bread" x2=".25" y2="1"><stop stop-color="#ffdd86"/><stop offset=".55" stop-color="#f19c32"/><stop offset="1" stop-color="#c05511"/></linearGradient>
+<radialGradient id="cheese"><stop stop-color="#fff6ab"/><stop offset="1" stop-color="#ffaf38"/></radialGradient>
+<path id="leaf" fill="#378143" d="M0 0Q-3-17 22-15Q20 4 0 0"/><g id="sprig"><use href="#leaf"/><use href="#leaf" transform="rotate(-75) scale(.8)"/><use href="#leaf" transform="rotate(58) scale(.65)"/><path d="M-7 7L9-8" stroke="#65a04b" stroke-width="2"/></g>
+<g id="chili"><path fill="#d33718" d="M0 0q-3 20 37 13Q20 11 12 1Q6-4 0 0"/><path d="M3 3l-6-8" stroke="#42743e" stroke-width="4"/></g>
+</defs>
+<rect width="400" height="210" fill="#ffe2d9"/>
+<path d="M-20 120L70 232M310-20l110 134" stroke="#fcb393" stroke-width="100" opacity=".33"/>
+<path d="M-20 135L70 247M310-35l110 134" stroke="white" stroke-width="4" opacity=".6"/>
+<ellipse cx="202" cy="125" rx="132" ry="73" fill="#643520" opacity=".16"/>
+<ellipse cx="200" cy="117" rx="132" ry="73" fill="#d0b89c"/>
+<ellipse cx="200" cy="112" rx="132" ry="73" fill="#fffdf6"/>
+<ellipse cx="200" cy="112" rx="114" ry="60" fill="#f0e6d6" stroke="#e4d2b7" stroke-width="2"/>
+<use href="#sprig" transform="translate(45 63) rotate(20)"/><use href="#chili" transform="translate(347 150) rotate(32)"/>
+<use href="#sprig" transform="translate(356 113) rotate(115) scale(.6)"/>
+<g transform="translate(200 100) scale(1 .72)">
+<circle r="118" cy="6" fill="#a54514"/><circle r="117" fill="url(#bread)"/>
+<circle r="101" fill="url(#cheese)" stroke="#da4119" stroke-width="6"/>
+<defs><g id="slice"><path d="M0 0L0 -111" stroke="#a64215" stroke-width="2"/>
+<path d="M16-79l26-2 4 25-23 5z" fill="#b85a25"/><path d="M15-84l23-2 6 21-24 7z" fill="#fff0ba"/>
+<path d="M8-52q24 1 19 20" fill="none" stroke="#318141" stroke-width="8"/>
+<circle cx="57" cy="-62" r="8" fill="none" stroke="#43352a" stroke-width="6"/>
+<path d="M47-37q-18-19 4-15" stroke="#b32a15" stroke-width="10" fill="none"/>
+<circle cx="19" cy="-97" r="3" fill="#c7551b"/></g></defs>
+<use href="#slice" transform="rotate(0)"/>
+<use href="#slice" transform="rotate(60)"/>
+<use href="#slice" transform="rotate(120)"/>
+<use href="#slice" transform="rotate(180)"/>
+<use href="#slice" transform="rotate(240)"/>
+<use href="#slice" transform="rotate(300)"/>
+<use href="#sprig" transform="scale(1.25)"/></g>
+</svg>

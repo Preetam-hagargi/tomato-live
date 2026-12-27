@@ -1,0 +1,13 @@
+.ops .lab { border-top:3px solid var(--red) }
+.lab .action { padding:12px 20px; color:white }
+.lab-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr)); gap:12px; margin-top:12px }
+.lab-cards>div { display:flex; flex-direction:column; align-items:start; padding:16px; border:1px solid var(--line); border-radius:14px }
+.lab-cards p { margin:7px 0; flex:1; font-size:13px }
+.lab-console { background:#f8f7f6; margin-top:16px; padding:14px; border-radius:12px; font-size:13px }
+.lab-console li { margin:7px 0 }
+.lab-console strong { border-radius:6px; padding:5px 10px; background:#29252c; color:white }
+.lab-console [data-result=Passed] { background:#08785d }
+.lab-console [data-result=Failed] { background:#bf2519 }
+.lab-console details { padding:12px; margin-top:12px }
+.lab-console details div { max-height:240px; overflow:auto }
+.lab-console details code { display:block; padding:6px 0; border-bottom:1px solid var(--line) }

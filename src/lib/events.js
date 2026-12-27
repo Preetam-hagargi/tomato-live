@@ -1,31 +1,68 @@
 import { createRedis, redis } from './redis.js';
-// Redis pub/sub, so live updates work even with several API instances.
-let subscriber;
-const listeners = new Map();
+
 export async function publish(channel, type, data) {
  const message = JSON.stringify({ type, data, at: new Date().toISOString() });
  await redis.publish(channel, message).catch(() => {});
 }
-export async function subscribe(channel, listener) {
- if (!subscriber) {
- subscriber = createRedis();
- subscriber.on('message', (ch, raw) => {
- for (const fn of listeners.get(ch) ?? []) fn(JSON.parse(raw));
- });
+
+// One dedicated connection per app. Never SUBSCRIBE during the INFO handshake.
+// On connection loss the stream must reconnect for a fresh durable snapshot.
+export function subscriptions(onDisconnect) {
+ let client;
+ let ready;
+ const channels = new Map();
+ function close() {
+  const old = client;
+  client = null;
+  channels.clear();
+  old?.disconnect();
  }
- if (!listeners.has(channel)) listeners.set(channel, new Set());
- listeners.get(channel).add(listener);
- await subscriber.subscribe(channel);
- return () => {
- const set = listeners.get(channel);
- set?.delete(listener);
- if (set && set.size === 0) {
- listeners.delete(channel);
- subscriber.unsubscribe(channel).catch(() => {});
+ async function subscribe(channel, listener) {
+  if (!client) {
+   const socket = createRedis({ lazyConnect: true, enableOfflineQueue: false,
+    autoResubscribe: false, retryStrategy: () => null, connectTimeout: 5000 });
+   client = socket;
+   socket.on('error', err => console.error('Tracking Redis connection', err.code ?? err.name));
+   socket.once('close', () => {
+    if (client !== socket) return;
+    close();
+    onDisconnect();
+   });
+   socket.on('message', (name, raw) => {
+    if (client !== socket) return;
+    const entry = channels.get(name);
+    if (!entry) return;
+    const event = JSON.parse(raw);
+    for (const fn of entry.listeners) fn(event);
+   });
+   ready = socket.connect();
+  }
+  const socket = client;
+  await ready;
+  if (socket !== client) throw new Error('Tracking connection closed');
+  let entry = channels.get(channel);
+  if (!entry) {
+   entry = { listeners: new Set(), ack: socket.subscribe(channel) };
+   channels.set(channel, entry);
+  }
+  entry.listeners.add(listener);
+  try {
+   await entry.ack;
+  } catch (error) {
+   if (channels.get(channel) === entry) channels.delete(channel);
+   throw error;
+  }
+  return () => {
+   if (!entry.listeners.delete(listener) || entry.listeners.size || channels.get(channel) !== entry) return;
+   channels.delete(channel);
+   socket.unsubscribe(channel).catch(() => {
+    if (client === socket) { close(); onDisconnect(); }
+   });
+  };
  }
- };
+ return { subscribe, close };
 }
-// The permanent history of an order. Call it inside the same transaction.
+
 export const recordEvent = (db, orderId, type, data = {}) => db.query(
  'INSERT INTO order_events (order_id, type, data) VALUES ($1,$2,$3)',
  [orderId, type, data]);

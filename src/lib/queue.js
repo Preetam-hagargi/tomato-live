@@ -2,7 +2,12 @@ import { Queue } from 'bullmq';
 import { createRedis } from './redis.js';
 import { config } from '../config.js';
 export const QUEUE_NAME = 'dispatch';
-export const dispatchQueue = new Queue(QUEUE_NAME, { connection: createRedis() });
+const connection = createRedis();
+export const dispatchQueue = new Queue(QUEUE_NAME, { connection });
+dispatchQueue.on('error', err => console.error('Dispatch queue', err.code ?? err.name));
+export async function closeQueue() {
+ try { await dispatchQueue.close(); } finally { connection.disconnect(); }
+}
 const defaults = {
  removeOnComplete: true,
  removeOnFail: true,
@@ -12,7 +17,7 @@ const defaults = {
 // If Redis hiccups here, the sweeper in the worker picks the order up later.
 const add = (name, data, options) => dispatchQueue
  .add(name, data, { ...defaults, ...options })
- .catch((error) => console.error('enqueue failed', error.message));
+ .catch((error) => console.error('enqueue failed', error.code ?? error.name));
 export const enqueueDispatch = (orderId, options) =>
  add('dispatch', { orderId }, options);
 export const enqueueTimeout = (offerId, orderId) =>

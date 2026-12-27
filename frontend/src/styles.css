@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Manrope Variable", sans-serif;
+  color: #211f20;
+  --red: #dc3024;
+  --line: #eae6e3;
+  background: #fffcf9;
+}
+.wrap { width: min(1160px, 90%); margin: auto }
+header { border-bottom: 1px solid var(--line); background: white }
+nav { height: 80px; font-size: 14px; font-weight: 700 }
+.brand { font-size: 25px; font-weight: 850; letter-spacing: -1.3px; gap: 5px }
+.brand img { margin-right: 3px }
+.brand span, em, nav a:hover, .label { color: var(--red) }
+.action {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 20px; border-radius: 99px;
+  background: var(--red); color: white; font-size: 14px; font-weight: 750;
+}
+.action:hover { background: #b7251b; color: white }
+button, select { cursor: pointer }
+.session-controls, .countdown, .restart, .rider-picker { display: flex; align-items: center; gap: 8px }
+.session-controls { gap: clamp(14px, 2vw, 30px) }
+.session-controls select, .rider-picker {
+  background: white; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px;
+}
+.countdown { color: #626066; font-variant-numeric: tabular-nums }
+.restart { color: var(--red) }
+.rider-picker { padding: 5px }
+.rider-picker button { border-radius: 10px; padding: 9px 22px; font-size: 14px; font-weight: 750 }
+.rider-picker [aria-pressed=true] { background: #ffebe6; color: #b7251b }
+dialog { margin: auto; width: min(425px, 92%); padding: 28px; color: inherit; border-radius: 22px }
+dialog p { margin: 14px 0 26px }
+dialog::backdrop { background: #24170e70 }
+@media (max-width: 850px) {
+  nav.wrap:has(.session-controls) { height: auto; flex-wrap: wrap; padding: 14px 0 }
+  .session-controls { order: 3; width: 100%; justify-content: space-between; font-size: 13px; flex-wrap: wrap; gap: 10px }
+  .session-controls select { padding: 9px 6px }
+}
+@media (max-width: 430px) {
+  .session-controls { font-size: 12px }
+  .restart, .countdown { gap: 4px }
+  .restart svg { display: none }
+}
+button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #10716b; outline-offset: 4px }
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 48px 0 54px }
+.hero img { width: 100% }
+.label {
+  display: flex; align-items: center; gap: 9px;
+  text-transform: uppercase; font-size: 12px; font-weight: 800; letter-spacing: 1.8px;
+}
+.label span { width: 25px; height: 2px; background: currentColor }
+h1 { font-weight: 800; font-size: clamp(42px, 5.25vw, 70px); line-height: 1.06; letter-spacing: -.06em; margin: 17px 0 21px }
+em { font-style: normal }
+p, small { color: #666368; line-height: 1.65; font-weight: 500 }
+.hero p, .preview p { max-width: 480px; font-size: 17px }
+h2 { font-size: 26px; font-weight: 800; letter-spacing: -.045em }
+section { scroll-margin-top: 20px }
+.card {
+  padding: 24px; border-radius: 21px; border: 1px solid var(--line);
+  background: white; box-shadow: 0 5px 14px #502c1405;
+  --ink: #d73322; --tint: #ffebe6;
+}
+.card:nth-child(2) { --ink: #ae6106; --tint: #fff3db }
+.card:nth-child(3) { --ink: #147558; --tint: #e2f6ee }
+.card:nth-child(4) { --ink: #6545be; --tint: #f0eaff }
+.tile {
+  display: grid; place-items: center; width: 52px; aspect-ratio: 1;
+  border-radius: 16px; background: var(--tint,#ffebe6); color: var(--ink,var(--red));
+}
+.arrow { color: #827d7b }
+.card:hover { border-color: var(--ink); box-shadow: 0 10px 24px #4022130c }
+.card:hover .arrow { color: var(--ink) }
+h3 { margin: 20px 0 5px; font-weight: 800; font-size: 21px; letter-spacing: -.035em }
+.card p { font-size: 15px; line-height: 1.55 }
+#stack { margin: 48px 0 32px; border-top: 1px solid var(--line); padding-top: 30px }
+#stack h2 { font-size: 19px }
+#stack li { font-size: 15px; font-weight: 750; color: #565154 }
+#results { background: #272526; color: white; border-radius: 22px; padding: 32px; margin-bottom: 48px }
+#results h2 { font-size: 19px; letter-spacing: -.02em }
+#results svg { color: #ff826f }
+dl { margin-top: 24px }
+dt { color: #dfd9d6; font-size: 14px }
+dd { font-size: 34px; letter-spacing: -.04em; font-weight: 800 }
+.preview { padding: 10vh 0; gap: 20px }
+.preview .tile { width: 76px; border-radius: 24px }
+.preview h1 { margin: 0; font-size: clamp(36px,5vw,60px) }
+@media (max-width: 760px) {
+  nav { height: 68px }
+  .brand { font-size: 21px }
+  .brand img { width: 30px }
+  .action { font-size: 13px; padding: 10px 14px; gap: 6px }
+  .hero { grid-template-columns: 1fr; padding: 34px 0 24px; text-align: center }
+  .label { justify-content: center; font-size: 10px }
+  .label span { display: none }
+  h1 { font-size: clamp(35px,10vw,56px); margin: 14px 0 }
+  .hero p { font-size: 15px; margin: auto }
+  .hero img { max-width: 390px; margin: 10px auto 0 }
+  h2 { font-size: 23px }
+  .card, #results { padding: 20px }
+  #stack { margin: 30px 0 }
+  dd { font-size: 26px }
+}
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #995000;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .card, .action { transition: .2s ease }
+  .card:hover { transform: translateY(-4px) }
+}

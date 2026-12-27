@@ -12,7 +12,7 @@ export function buildTools(orderId) {
  picked_up_at: o.picked_up_at };
  },
  get_offers: async () => (await query(
- `SELECT status, created_at, expires_at FROM offers
+ `SELECT status, created_at, expires_at FROM scoped_offers
  WHERE order_id = $1 ORDER BY created_at`, [orderId])).rows,
  get_rider_location: async () => {
  const o = await findOrder(orderId);

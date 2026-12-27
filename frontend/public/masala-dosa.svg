@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210">
+<defs>
+<linearGradient id="bread" x2=".25" y2="1"><stop stop-color="#ffdd86"/><stop offset=".55" stop-color="#f19c32"/><stop offset="1" stop-color="#c05511"/></linearGradient>
+<radialGradient id="cheese"><stop stop-color="#fff6ab"/><stop offset="1" stop-color="#ffaf38"/></radialGradient>
+<path id="leaf" fill="#378143" d="M0 0Q-3-17 22-15Q20 4 0 0"/><g id="sprig"><use href="#leaf"/><use href="#leaf" transform="rotate(-75) scale(.8)"/><use href="#leaf" transform="rotate(58) scale(.65)"/><path d="M-7 7L9-8" stroke="#65a04b" stroke-width="2"/></g>
+<g id="chili"><path fill="#d33718" d="M0 0q-3 20 37 13Q20 11 12 1Q6-4 0 0"/><path d="M3 3l-6-8" stroke="#42743e" stroke-width="4"/></g>
+</defs>
+<rect width="400" height="210" fill="#e1efd5"/>
+<path d="M-20 120L70 232M310-20l110 134" stroke="#9fc799" stroke-width="100" opacity=".33"/>
+<path d="M-20 135L70 247M310-35l110 134" stroke="white" stroke-width="4" opacity=".6"/>
+<ellipse cx="202" cy="125" rx="132" ry="73" fill="#643520" opacity=".16"/>
+<ellipse cx="200" cy="117" rx="132" ry="73" fill="#d0b89c"/>
+<ellipse cx="200" cy="112" rx="132" ry="73" fill="#fffdf6"/>
+<ellipse cx="200" cy="112" rx="114" ry="60" fill="#f0e6d6" stroke="#e4d2b7" stroke-width="2"/>
+<use href="#sprig" transform="translate(45 63) rotate(20)"/><use href="#chili" transform="translate(347 150) rotate(32)"/>
+<use href="#sprig" transform="translate(356 113) rotate(115) scale(.6)"/>
+<path fill="#50874a" d="M84 105q56-69 195-34l38 47q-80 74-210 28z"/>
+<g transform="rotate(-17 190 110)">
+<path d="M98 78H292Q321 117 285 145L92 139Q64 101 98 78" fill="#9b4112"/>
+<path d="M99 70L285 78Q260 101 275 137L95 133Q65 105 99 70" fill="url(#bread)"/>
+<path d="M103 84l148 6M104 92l126 5M121 118l103 3" stroke="#ffe3a3" stroke-width="4" stroke-dasharray="15 8 3 6" opacity=".7"/>
+<ellipse cx="282" cy="109" rx="21" ry="30" fill="#873216" stroke="#ffd677" stroke-width="6"/>
+<path d="M266 116l12-12 12 5 11 15-13 10-21-7z" fill="#ffc62e"/>
+<use href="#sprig" transform="translate(283 125) scale(.5)"/></g>
+<g fill="#fff" stroke="#c6b086" stroke-width="3"><ellipse cx="125" cy="65" rx="31" ry="22"/><ellipse cx="185" cy="54" rx="29" ry="20"/></g>
+<ellipse cx="125" cy="64" rx="26" ry="16" fill="#d9551a"/><ellipse cx="185" cy="54" rx="24" ry="15" fill="#e1e6a5"/>
+<use href="#sprig" transform="translate(125 65) scale(.52)"/><use href="#chili" transform="translate(174 51) scale(.6)"/>
+</svg>

@@ -4,7 +4,7 @@ import { latLng } from '../../lib/auth.js';
 const count = { type: 'integer', minimum: 0, maximum: 1000 };
 const jitter = (v) => v + (Math.random() - 0.5) * 0.01;
 export default async function evalRoutes(app) {
- if (!config.enableEval) return; // the route does not exist unless enabled
+ if (config.publicDemo || !config.enableEval) return; // the route does not exist unless enabled
  app.post('/api/eval/actors', {
  config: { rateLimit: false },
  schema: {

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210">
+<defs>
+<linearGradient id="bread" x2=".25" y2="1"><stop stop-color="#ffdd86"/><stop offset=".55" stop-color="#f19c32"/><stop offset="1" stop-color="#c05511"/></linearGradient>
+<radialGradient id="cheese"><stop stop-color="#fff6ab"/><stop offset="1" stop-color="#ffaf38"/></radialGradient>
+<path id="leaf" fill="#378143" d="M0 0Q-3-17 22-15Q20 4 0 0"/><g id="sprig"><use href="#leaf"/><use href="#leaf" transform="rotate(-75) scale(.8)"/><use href="#leaf" transform="rotate(58) scale(.65)"/><path d="M-7 7L9-8" stroke="#65a04b" stroke-width="2"/></g>
+<g id="chili"><path fill="#d33718" d="M0 0q-3 20 37 13Q20 11 12 1Q6-4 0 0"/><path d="M3 3l-6-8" stroke="#42743e" stroke-width="4"/></g>
+</defs>
+<rect width="400" height="210" fill="#ffe7c9"/>
+<path d="M-20 120L70 232M310-20l110 134" stroke="#efab82" stroke-width="100" opacity=".33"/>
+<path d="M-20 135L70 247M310-35l110 134" stroke="white" stroke-width="4" opacity=".6"/>
+<ellipse cx="202" cy="125" rx="132" ry="73" fill="#643520" opacity=".16"/>
+<ellipse cx="200" cy="117" rx="132" ry="73" fill="#d0b89c"/>
+<ellipse cx="200" cy="112" rx="132" ry="73" fill="#fffdf6"/>
+<ellipse cx="200" cy="112" rx="114" ry="60" fill="#f0e6d6" stroke="#e4d2b7" stroke-width="2"/>
+<use href="#sprig" transform="translate(45 63) rotate(20)"/><use href="#chili" transform="translate(347 150) rotate(32)"/>
+<use href="#sprig" transform="translate(356 113) rotate(115) scale(.6)"/>
+<g stroke-linejoin="round">
+<path fill="url(#bread)" d="M114 133Q120 182 200 177T286 133Z"/>
+<path fill="#7cb036" stroke="#508531" stroke-width="7" d="M110 133q-12 23 15 16t34 5 35 0 44-3 48-1 5-20z"/>
+<rect x="106" y="105" width="188" height="36" rx="18" fill="#6a3118"/>
+<path d="M118 118q47 10 165 2" stroke="#a85121" stroke-width="13" stroke-dasharray="8 4"/>
+<path d="M109 102l79 32 32-17 41 8 30-21z" fill="#ffca24"/>
+<rect x="110" y="83" width="180" height="23" rx="12" fill="#db3217"/>
+<path fill="#87bd36" stroke="#439036" stroke-width="5" d="M111 66q-27 38 8 29t30 1 42-1 41-3 39 5 23-18z"/>
+<path fill="url(#bread)" d="M106 75C122-6 273-6 294 75Q302 95 200 89T106 75"/>
+<path d="M140 61l5-3m15-16 6 2m13 21 7-5m4-30 6 1m14 18 6 4m19-11 4-3m19 26 7 2m-43 3 6-4" stroke="#fff0c7" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>

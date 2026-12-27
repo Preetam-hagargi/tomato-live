@@ -7,6 +7,18 @@ CREATE TABLE IF NOT EXISTS users (
  password_hash text,
  created_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS demo_sessions (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ created_at timestamptz NOT NULL DEFAULT now(),
+ expires_at timestamptz NOT NULL DEFAULT (now() + interval '1 hour')
+);
+ALTER TABLE demo_sessions ADD COLUMN IF NOT EXISTS demo_admin_id uuid
+ NOT NULL DEFAULT gen_random_uuid() UNIQUE;
+CREATE INDEX IF NOT EXISTS demo_expiry ON demo_sessions(expires_at);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS demo_session_id uuid
+ REFERENCES demo_sessions(id);
+CREATE INDEX IF NOT EXISTS users_by_demo_session ON users (demo_session_id)
+ WHERE demo_session_id IS NOT NULL;
 CREATE TABLE IF NOT EXISTS restaurants (
  id uuid PRIMARY KEY REFERENCES users(id),
  lat double precision NOT NULL,
@@ -69,8 +81,30 @@ CREATE TABLE IF NOT EXISTS order_events (
  data jsonb NOT NULL DEFAULT '{}',
  created_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX IF NOT EXISTS orders_by_customer ON orders(customer_id);
+CREATE INDEX IF NOT EXISTS offers_by_order ON offers(order_id);
 CREATE INDEX IF NOT EXISTS events_by_order ON order_events (order_id, id);
 CREATE TABLE IF NOT EXISTS webhook_events (
  id text PRIMARY KEY,
  received_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- Derive scope from the customer, including pre-existing orders. Fail closed on
+-- inconsistent legacy relationships. NULL is the ordinary application scope.
+CREATE OR REPLACE VIEW scoped_orders AS
+ SELECT o.*, c.demo_session_id
+ FROM orders o JOIN users c ON c.id = o.customer_id
+ JOIN users kitchen ON kitchen.id = o.restaurant_id
+ WHERE kitchen.demo_session_id IS NOT DISTINCT FROM c.demo_session_id
+ AND (o.rider_id IS NULL OR EXISTS (
+   SELECT 1 FROM users r WHERE r.id = o.rider_id
+   AND r.demo_session_id IS NOT DISTINCT FROM c.demo_session_id))
+ AND (c.demo_session_id IS NULL OR EXISTS (
+   SELECT 1 FROM demo_sessions s WHERE s.id = c.demo_session_id
+   AND s.expires_at > clock_timestamp()));
+
+CREATE OR REPLACE VIEW scoped_offers AS
+ SELECT f.*, o.demo_session_id
+ FROM offers f JOIN scoped_orders o ON o.id = f.order_id
+ JOIN users r ON r.id = f.rider_id
+ WHERE r.demo_session_id IS NOT DISTINCT FROM o.demo_session_id;

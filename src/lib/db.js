@@ -1,21 +1,23 @@
 import { readFile } from 'node:fs/promises';
 import pg from 'pg';
 import { config } from '../config.js';
-export const pool = new pg.Pool({ connectionString: config.databaseUrl, max: 20 });
+export const pool = new pg.Pool({ connectionString: config.databaseUrl, max: 20, connectionTimeoutMillis: 10000 });
+pool.on('error', err => console.error('Idle PostgreSQL connection', err.code ?? err.name));
 export const query = (text, params) => pool.query(text, params);
 // Runs fn inside one transaction. Any thrown error rolls everything back.
 export async function tx(fn) {
  const client = await pool.connect();
+ let discard = false;
  try {
  await client.query('BEGIN');
  const result = await fn(client);
  await client.query('COMMIT');
  return result;
  } catch (error) {
- await client.query('ROLLBACK').catch(() => {});
+ await client.query('ROLLBACK').catch(() => { discard = true; });
  throw error;
  } finally {
- client.release();
+ client.release(discard);
  }
 }
 export async function migrate() {

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210">
+<defs>
+<linearGradient id="bread" x2=".25" y2="1"><stop stop-color="#ffdd86"/><stop offset=".55" stop-color="#f19c32"/><stop offset="1" stop-color="#c05511"/></linearGradient>
+<radialGradient id="cheese"><stop stop-color="#fff6ab"/><stop offset="1" stop-color="#ffaf38"/></radialGradient>
+<path id="leaf" fill="#378143" d="M0 0Q-3-17 22-15Q20 4 0 0"/><g id="sprig"><use href="#leaf"/><use href="#leaf" transform="rotate(-75) scale(.8)"/><use href="#leaf" transform="rotate(58) scale(.65)"/><path d="M-7 7L9-8" stroke="#65a04b" stroke-width="2"/></g>
+<g id="chili"><path fill="#d33718" d="M0 0q-3 20 37 13Q20 11 12 1Q6-4 0 0"/><path d="M3 3l-6-8" stroke="#42743e" stroke-width="4"/></g>
+</defs>
+<rect width="400" height="210" fill="#f9e7c0"/>
+<path d="M-20 120L70 232M310-20l110 134" stroke="#e5ae61" stroke-width="100" opacity=".33"/>
+<path d="M-20 135L70 247M310-35l110 134" stroke="white" stroke-width="4" opacity=".6"/>
+<ellipse cx="202" cy="125" rx="132" ry="73" fill="#643520" opacity=".16"/>
+<ellipse cx="200" cy="117" rx="132" ry="73" fill="#d0b89c"/>
+<ellipse cx="200" cy="112" rx="132" ry="73" fill="#fffdf6"/>
+<ellipse cx="200" cy="112" rx="114" ry="60" fill="#f0e6d6" stroke="#e4d2b7" stroke-width="2"/>
+<use href="#sprig" transform="translate(45 63) rotate(20)"/><use href="#chili" transform="translate(347 150) rotate(32)"/>
+<use href="#sprig" transform="translate(356 113) rotate(115) scale(.6)"/>
+<path d="M86 89Q100 181 200 179T314 89" fill="#23665d"/>
+<path d="M100 128Q198 180 300 128" stroke="#f4bd5c" stroke-width="5" fill="none"/>
+<ellipse cx="200" cy="88" rx="114" ry="63" fill="#f7aa2c" stroke="#15483c" stroke-width="8"/>
+<defs><g id="rice">
+<path d="M-20-3l8 3m20 13 9-3m-21-18 6 5m2-12 10 2m-14 23 7 1m2-11 8-3m-31 14 6-3" stroke="#fff2c5" stroke-width="4" stroke-linecap="round"/>
+<rect x="-8" y="-4" width="10" height="11" fill="#e55217" transform="rotate(25)"/><circle cx="8" cy="5" r="5" fill="#669526"/></g></defs>
+<use href="#rice" transform="translate(161 42) rotate(0)"/><use href="#rice" transform="translate(200 42) rotate(27)"/><use href="#rice" transform="translate(239 42) rotate(54)"/>
+<use href="#rice" transform="translate(122 65) rotate(35)"/><use href="#rice" transform="translate(161 65) rotate(62)"/><use href="#rice" transform="translate(200 65) rotate(89)"/><use href="#rice" transform="translate(239 65) rotate(116)"/><use href="#rice" transform="translate(278 65) rotate(143)"/>
+<use href="#rice" transform="translate(122 88) rotate(70)"/><use href="#rice" transform="translate(161 88) rotate(97)"/><use href="#rice" transform="translate(200 88) rotate(124)"/><use href="#rice" transform="translate(239 88) rotate(151)"/><use href="#rice" transform="translate(278 88) rotate(178)"/>
+<use href="#rice" transform="translate(122 111) rotate(105)"/><use href="#rice" transform="translate(161 111) rotate(132)"/><use href="#rice" transform="translate(200 111) rotate(159)"/><use href="#rice" transform="translate(239 111) rotate(186)"/><use href="#rice" transform="translate(278 111) rotate(213)"/>
+<use href="#rice" transform="translate(161 134) rotate(140)"/><use href="#rice" transform="translate(200 134) rotate(167)"/><use href="#rice" transform="translate(239 134) rotate(194)"/>
+<use href="#chili" transform="translate(136 69)"/><use href="#sprig" transform="translate(213 85) scale(1.3)"/><use href="#chili" transform="translate(260 118) rotate(165)"/>
+</svg>
